@@ -407,9 +407,9 @@ export function useSetIssueFavorite(projectKey: string | null) {
   return useMutation({
     mutationFn: ({ id, favorite }: { id: number; favorite: boolean }) =>
       setIssueFavorite(id, favorite),
-    onSuccess: () => {
-      if (projectKey) void qc.invalidateQueries({ queryKey: qk.favoriteIssues(projectKey) });
-    },
+    // Returned, so the mutation stays pending until the list the star reads is fresh:
+    // a second click before that would repeat the first one.
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.favoriteIssues(projectKey ?? '') }),
   });
 }
 

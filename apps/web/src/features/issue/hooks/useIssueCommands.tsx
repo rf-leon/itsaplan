@@ -73,7 +73,7 @@ export function useIssueCommands(
   const updateIssue = useUpdateIssue(projectKey);
   const { archive, dialog: archiveDialog } = useArchiveAction(project, onDeleted);
   const restoreIssue = useRestoreIssue(projectKey);
-  const favorites = useFavoriteIssuesQuery(projectKey).data;
+  const favorites = useFavoriteIssuesQuery(projectKey, issueId != null).data;
   const setFavorite = useSetIssueFavorite(projectKey);
   const actionsQuery = useQuickActionsQuery(projectKey);
   const [confirmingDelete, setConfirmingDelete] = useState(false);

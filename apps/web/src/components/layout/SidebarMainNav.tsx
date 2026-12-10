@@ -17,7 +17,7 @@ export default function SidebarMainNav({
     <>
       <SidebarHomeNav />
       <SidebarWorkNav projectKey={projectKey} projectId={projectId} />
-      <SidebarStarredNav projectKey={projectKey} />
+      <SidebarStarredNav projectKey={projectKey} projectId={projectId} />
       <SidebarAiTeamNav projectKey={projectKey} />
       <SidebarConfigNav projectKey={projectKey} />
     </>

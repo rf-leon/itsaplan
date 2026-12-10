@@ -11,6 +11,7 @@ import {
 import { JSDOM } from 'jsdom';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { ShellCtx, type ShellContext } from '@/context/shellContext';
+import { SyncProvider } from '@/context/syncContext';
 import type { IssueRef } from '@/lib/api/endpoints/issues';
 import { qk } from '@/services/queryKeys';
 import nav from '../../../messages/en/nav.json';
@@ -36,6 +37,7 @@ const replacedGlobals = [
   'cancelAnimationFrame',
   'ResizeObserver',
   'matchMedia',
+  'fetch',
   'IS_REACT_ACT_ENVIRONMENT',
 ] as const;
 
@@ -52,6 +54,15 @@ const shell = {
     ],
     viewer: { role: 'owner', via: 'member' },
     permissions: {},
+  },
+} as unknown as ShellContext;
+
+// A member whose role reads the project's docs but not its work items.
+const docsOnlyShell = {
+  project: {
+    ...shell.project,
+    viewer: { role: 'member', via: 'member' },
+    permissions: { documents: { read: true } },
   },
 } as unknown as ShellContext;
 
@@ -75,7 +86,8 @@ async function renderStarred(
     pathname = '/eng/P01',
     identifier,
     open = true,
-  }: { pathname?: string; identifier?: string; open?: boolean } = {},
+    shellValue = shell,
+  }: { pathname?: string; identifier?: string; open?: boolean; shellValue?: ShellContext } = {},
 ) {
   const qc = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity } },
@@ -92,10 +104,12 @@ async function renderStarred(
         <NextIntlClientProvider locale="en" messages={{ nav, common }} timeZone="UTC">
           <PathnameContext.Provider value={pathname}>
             <PathParamsContext.Provider value={params}>
-              <ShellCtx.Provider value={shell}>
-                <SidebarProvider defaultOpen={open}>
-                  <SidebarStarredNav projectKey="eng.P01" />
-                </SidebarProvider>
+              <ShellCtx.Provider value={shellValue}>
+                <SyncProvider>
+                  <SidebarProvider defaultOpen={open}>
+                    <SidebarStarredNav projectKey="eng.P01" projectId={1} />
+                  </SidebarProvider>
+                </SyncProvider>
               </ShellCtx.Provider>
             </PathParamsContext.Provider>
           </PathnameContext.Provider>
@@ -157,6 +171,9 @@ beforeEach(async () => {
         disconnect() {}
       },
     },
+    // The live refresh's sync poll never answers: the list comes from the cache, and no
+    // answer can arrive after the DOM is torn down.
+    fetch: { configurable: true, value: () => new Promise<Response>(() => {}) },
     IS_REACT_ACT_ENVIRONMENT: { configurable: true, value: true },
   });
   Object.defineProperty(window, '__ITSAPLAN_ENV__', {
@@ -199,6 +216,11 @@ describe('SidebarStarredNav', () => {
       links().map((l) => l.active),
       [false, true],
     );
+  });
+
+  it('renders nothing for a member who cannot read work items, even with a cached list', async () => {
+    await renderStarred([ref(12, 'Release 2.4 regression')], { shellValue: docsOnlyShell });
+    assert.equal(document.querySelector('#root')!.textContent, '');
   });
 
   it('collapses to one Starred menu when the sidebar is icon-sized', async () => {
