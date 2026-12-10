@@ -45,12 +45,15 @@ export default function IssueDetail({
           against the panel edge with nothing showing above it. */}
       <div
         ref={panelRef}
-        className="pointer-events-auto ms-auto flex h-full w-full flex-col overflow-y-auto border-s bg-card px-5 pt-0 pb-5 sm:w-[720px] sm:max-w-[92vw] sm:px-8"
+        // Fork (rf/clickup-task-view): from xl the panel is wide enough for the issue with
+        // its activity column beside it, and a non-scrolling frame that the two fill
+        // (ClickupIssueView); below xl it is upstream's scrolling panel.
+        className="pointer-events-auto ms-auto flex h-full w-full flex-col overflow-y-auto border-s bg-card px-5 pt-0 pb-5 sm:w-[720px] sm:max-w-[92vw] sm:px-8 xl:w-[min(92vw,1200px)] xl:overflow-hidden xl:p-0"
       >
         {/* The header stays at the top while the body scrolls under it. Negative
             margins cancel the panel padding so its translucent, blurred backdrop
             spans the full panel width. */}
-        <div className="sticky top-0 z-10 -mx-5 mb-3 flex items-center justify-between gap-2 bg-card/85 px-5 pt-5 pb-3 backdrop-blur-md sm:-mx-8 sm:px-8">
+        <div className="sticky top-0 z-10 -mx-5 mb-3 flex items-center justify-between gap-2 bg-card/85 px-5 pt-5 pb-3 backdrop-blur-md sm:-mx-8 sm:px-8 xl:mx-0 xl:mb-0 xl:border-b">
           <div className="min-w-0 text-sm">
             <IssueBreadcrumb
               projectKey={project.project.ref}
@@ -93,12 +96,14 @@ export default function IssueDetail({
           </div>
         </div>
 
-        <IssueDetailContent
-          project={project}
-          issueId={issueId}
-          onIssueLoaded={setIssue}
-          onDeleted={onClose}
-        />
+        <div className="xl:relative xl:min-h-0 xl:flex-1 xl:px-8 xl:pt-3">
+          <IssueDetailContent
+            project={project}
+            issueId={issueId}
+            onIssueLoaded={setIssue}
+            onDeleted={onClose}
+          />
+        </div>
       </div>
     </div>
   );

@@ -35,6 +35,8 @@ import {
 import { useTranslations } from 'next-intl';
 import { useRecentIssues } from '@/hooks/useRecentIssues';
 import { IssueTitleExtras } from '@/cloud';
+import ClickupIssueView from '../clickup/ClickupIssueView';
+import { CLICKUP_ISSUE_VIEW } from '../clickup/flag';
 
 // The body of an issue — title, the Properties, description, markdown custom
 // fields, the add bar, the sections that have something in them, and the
@@ -323,6 +325,37 @@ export default function IssueDetailContent({
       )}
     </>
   );
+
+  if (CLICKUP_ISSUE_VIEW) {
+    // Fork (rf/clickup-task-view): ClickUp's arrangement of the parts built above, in
+    // every host. The layouts below stay upstream's, so a rebase meets only this block.
+    return (
+      <ClickupIssueView
+        host={layout}
+        project={project}
+        issue={issue}
+        rowsInput={{
+          project,
+          issue,
+          fieldDefs,
+          onPatch: patch,
+          onSetField: setField,
+          onToggleLabel: toggleLabel,
+          uploadFile,
+          imageAttachments,
+          watchers: issue.watchers,
+          readOnly: !canEdit,
+        }}
+        heading={heading}
+        body={body}
+        actions={layout === 'panel' ? null : actions}
+        sections={sections}
+        addBar={renderAddBar('mt-5')}
+        stackedActivity={activity}
+        activity={{ view: effectiveActivityView, canReadAgentRuns, commentId, imageByUserId }}
+      />
+    );
+  }
 
   if (layout === 'page') {
     // From xl the issue content sits at the start edge and the actions with
