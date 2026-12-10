@@ -1,4 +1,17 @@
 {
+  "clickup": {
+    "status": "상태",
+    "dates": "날짜",
+    "sprintPoints": "스프린트 포인트",
+    "trackTime": "시간 추적",
+    "tags": "태그",
+    "collapseEmptyFields": "빈 필드 접기",
+    "fields": "필드",
+    "subtaskOf": "<parent></parent>의 하위 이슈",
+    "showActivity": "활동 표시",
+    "hideActivity": "활동 숨기기",
+    "resizeActivity": "활동 너비 조절"
+  },
   "repositoryIssueOpen": "{provider} 이슈 · 열림",
   "repositoryIssueClosed": "{provider} 이슈 · 종료됨",
   "system": "시스템",

@@ -116,6 +116,10 @@ export default function IssueActivityColumn({
     slice: { ...view.slice, order: 'desc' },
   };
   const highlightedId = useCommentAnchor(issueId, columnView, commentId);
+  // The first feed shown for a comment link opens where the link puts it; one opened
+  // after the comment has landed (another tab) starts at its end again.
+  const [anchoredFor, setAnchoredFor] = useState<number | null>(null);
+  if (highlightedId != null && highlightedId !== anchoredFor) setAnchoredFor(highlightedId);
 
   const user = session?.user ?? null;
   const composer: ComposerContext = {
@@ -193,7 +197,12 @@ export default function IssueActivityColumn({
             </h3>
             <div className="flex min-w-0 shrink-0 items-center">{watchers}</div>
           </div>
-          <div ref={scrollerRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+          {/* Named container: a comment's hover actions float over its header in here
+              (CommentItem) instead of taking the room its author's name needs. */}
+          <div
+            ref={scrollerRef}
+            className="@container/activity min-h-0 flex-1 overflow-y-auto px-4 py-3"
+          >
             {view.ready && (
               <CommentLinkProvider
                 projectKey={projectKey}
@@ -212,7 +221,7 @@ export default function IssueActivityColumn({
                     composer={composer}
                     emptyText={t(EMPTY_TEXT[view.tab])}
                     scrollerRef={scrollerRef}
-                    followNewest={commentId == null}
+                    startAtEnd={commentId == null || anchoredFor === commentId}
                   />
                 )}
               </CommentLinkProvider>

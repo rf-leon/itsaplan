@@ -189,19 +189,20 @@ function DatesValue({
   );
 }
 
-// Name and value side by side, in one column, and in two filled row by row once the
-// content is wide, as ClickUp does when the activity column is closed. The values drop
-// their pill frame, so they read as values beside their names.
+// Name and value side by side, in one column (with narrower names on a phone), and in two
+// filled row by row once the content is wide, as ClickUp does when the activity column is
+// closed. The values drop their pill frame, so they read as values beside their names.
 export function FieldRows({ rows }: { rows: FieldRow[] }) {
   if (rows.length === 0) return null;
   return (
     <div className={cn('@container', BARE_PILLS)}>
-      <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-0.5 @4xl:grid-cols-[8.5rem_minmax(0,1fr)_8.5rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-0.5 @max-sm:grid-cols-[7rem_minmax(0,1fr)] @4xl:grid-cols-[8.5rem_minmax(0,1fr)_8.5rem_minmax(0,1fr)]">
         {rows.map((row) =>
+          // A long text field brings its own heading (IssueCustomFieldBody), as in the
+          // Properties.
           row.block ? (
             <div key={row.key} className="col-span-full py-1">
-              <FieldLabel row={row} />
-              <div className="mt-1">{row.node}</div>
+              {row.node}
             </div>
           ) : (
             <Fragment key={row.key}>

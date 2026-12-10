@@ -7,7 +7,7 @@
     "tags": "Tags",
     "collapseEmptyFields": "Collapse empty fields",
     "fields": "Fields",
-    "subtaskOf": "Subtask of",
+    "subtaskOf": "Subtask of <parent></parent>",
     "showActivity": "Show the activity",
     "hideActivity": "Hide the activity",
     "resizeActivity": "Resize the activity"

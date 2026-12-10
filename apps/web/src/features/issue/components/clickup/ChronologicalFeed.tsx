@@ -23,7 +23,7 @@ export default function ChronologicalFeed({
   composer,
   emptyText,
   scrollerRef,
-  followNewest,
+  startAtEnd,
 }: {
   issueId: number;
   // Newest first, so the first page is the latest activity.
@@ -32,14 +32,14 @@ export default function ChronologicalFeed({
   composer: ComposerContext;
   emptyText: string;
   scrollerRef: RefObject<HTMLDivElement | null>;
-  // False while a link brings one comment into view: the feed then stays where that
-  // puts it instead of jumping to the newest entry.
-  followNewest: boolean;
+  // False for the feed a link brings one comment into view in: it opens where the link
+  // puts it, and follows new entries again once the reader scrolls to the end.
+  startAtEnd: boolean;
 }) {
   const tCommon = useTranslations('common');
   const feedQuery = useFeedQuery(issueId, slice);
   const listRef = useRef<HTMLDivElement>(null);
-  const following = useRef(true);
+  const following = useRef(startAtEnd);
 
   // The first copy of an entry wins, as in the feed under the issue: an entry can shift
   // between pages when an edit adds new ones at the newest end.
@@ -69,20 +69,20 @@ export default function ChronologicalFeed({
   // height while following moves to the end again.
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
-    if (scroller && followNewest && newestId != null && following.current)
+    if (scroller && newestId != null && following.current)
       scroller.scrollTop = scroller.scrollHeight;
-  }, [newestId, followNewest, scrollerRef]);
+  }, [newestId, scrollerRef]);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
     const list = listRef.current;
-    if (!scroller || !list || !followNewest) return;
+    if (!scroller || !list) return;
     const observer = new ResizeObserver(() => {
       if (following.current) scroller.scrollTop = scroller.scrollHeight;
     });
     observer.observe(list);
     return () => observer.disconnect();
-  }, [scrollerRef, followNewest]);
+  }, [scrollerRef]);
 
   let content;
   if (feedQuery.isLoading) content = <ListSkeleton rows={3} rowClassName="h-12" />;

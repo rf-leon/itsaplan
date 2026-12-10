@@ -1,4 +1,17 @@
 {
+  "clickup": {
+    "status": "Статус",
+    "dates": "Дати",
+    "sprintPoints": "Бали спринту",
+    "trackTime": "Облік часу",
+    "tags": "Теги",
+    "collapseEmptyFields": "Згорнути порожні поля",
+    "fields": "Поля",
+    "subtaskOf": "Підзадача <parent></parent>",
+    "showActivity": "Показати активність",
+    "hideActivity": "Приховати активність",
+    "resizeActivity": "Змінити ширину активності"
+  },
   "repositoryIssueOpen": "Задача в {provider} · Відкрита",
   "repositoryIssueClosed": "Задача в {provider} · Закрита",
   "system": "Система",

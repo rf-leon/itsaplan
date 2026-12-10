@@ -1,4 +1,17 @@
 {
+  "clickup": {
+    "status": "Stato",
+    "dates": "Date",
+    "sprintPoints": "Punti sprint",
+    "trackTime": "Traccia il tempo",
+    "tags": "Tag",
+    "collapseEmptyFields": "Comprimi i campi vuoti",
+    "fields": "Campi",
+    "subtaskOf": "Sotto-task di <parent></parent>",
+    "showActivity": "Mostra l'attività",
+    "hideActivity": "Nascondi l'attività",
+    "resizeActivity": "Ridimensiona l'attività"
+  },
   "repositoryIssueOpen": "Issue {provider} · Aperta",
   "repositoryIssueClosed": "Issue {provider} · Chiusa",
   "system": "Sistema",

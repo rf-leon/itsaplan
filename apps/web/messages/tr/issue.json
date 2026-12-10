@@ -1,4 +1,17 @@
 {
+  "clickup": {
+    "status": "Durum",
+    "dates": "Tarihler",
+    "sprintPoints": "Sprint puanı",
+    "trackTime": "Zaman takibi",
+    "tags": "Etiketler",
+    "collapseEmptyFields": "Boş alanları daralt",
+    "fields": "Alanlar",
+    "subtaskOf": "<parent></parent> alt işi",
+    "showActivity": "Etkinliği göster",
+    "hideActivity": "Etkinliği gizle",
+    "resizeActivity": "Etkinliği yeniden boyutlandır"
+  },
   "repositoryIssueOpen": "{provider} işi · Açık",
   "repositoryIssueClosed": "{provider} işi · Kapatıldı",
   "system": "Sistem",

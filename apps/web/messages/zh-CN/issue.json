@@ -1,4 +1,17 @@
 {
+  "clickup": {
+    "status": "状态",
+    "dates": "日期",
+    "sprintPoints": "冲刺点数",
+    "trackTime": "时间跟踪",
+    "tags": "标签",
+    "collapseEmptyFields": "收起空字段",
+    "fields": "字段",
+    "subtaskOf": "<parent></parent> 的子任务",
+    "showActivity": "显示活动记录",
+    "hideActivity": "隐藏活动记录",
+    "resizeActivity": "调整活动记录宽度"
+  },
   "repositoryIssueOpen": "{provider} 工作项 · 打开",
   "repositoryIssueClosed": "{provider} 工作项 · 已关闭",
   "system": "系统",

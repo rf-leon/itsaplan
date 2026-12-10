@@ -1,4 +1,17 @@
 {
+  "clickup": {
+    "status": "الحالة",
+    "dates": "التواريخ",
+    "sprintPoints": "نقاط السبرنت",
+    "trackTime": "تتبع الوقت",
+    "tags": "الوسوم",
+    "collapseEmptyFields": "طي الحقول الفارغة",
+    "fields": "الحقول",
+    "subtaskOf": "مهمة فرعية من <parent></parent>",
+    "showActivity": "إظهار النشاط",
+    "hideActivity": "إخفاء النشاط",
+    "resizeActivity": "تغيير عرض النشاط"
+  },
   "repositoryIssueOpen": "مهمة {provider} · مفتوحة",
   "repositoryIssueClosed": "مهمة {provider} · مغلقة",
   "system": "النظام",

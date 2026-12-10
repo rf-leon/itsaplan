@@ -19,21 +19,25 @@ export default function IssueParentLine({
   if (!parent) return null;
   const column = project.columns.find((c) => c.id === parent.columnId);
 
+  // The parent is a tag in the message, so each language puts it where its grammar does.
   return (
-    <div className="mb-1 flex min-w-0 items-center gap-1 text-sm text-muted-foreground">
-      <span className="shrink-0">{t('subtaskOf')}</span>
-      <Link
-        href={issuePath(project.project.ref, parent.sequenceNumber)}
-        title={parent.identifier}
-        className="flex min-w-0 items-center gap-1.5 rounded px-1 py-0.5 hover:bg-accent hover:text-foreground"
-      >
-        {column && (
-          <StateIcon stateType={column.stateType} color={column.color} className="shrink-0" />
-        )}
-        <span dir="auto" className="truncate">
-          {parent.title}
-        </span>
-      </Link>
+    <div className="mb-1 flex min-w-0 items-center gap-1 text-sm whitespace-nowrap text-muted-foreground">
+      {t.rich('subtaskOf', {
+        parent: () => (
+          <Link
+            href={issuePath(project.project.ref, parent.sequenceNumber)}
+            title={parent.identifier}
+            className="flex min-w-0 items-center gap-1.5 rounded px-1 py-0.5 hover:bg-accent hover:text-foreground"
+          >
+            {column && (
+              <StateIcon stateType={column.stateType} color={column.color} className="shrink-0" />
+            )}
+            <span dir="auto" className="truncate">
+              {parent.title}
+            </span>
+          </Link>
+        ),
+      })}
     </div>
   );
 }

@@ -1,4 +1,17 @@
 {
+  "clickup": {
+    "status": "Status",
+    "dates": "Tanggal",
+    "sprintPoints": "Poin sprint",
+    "trackTime": "Lacak waktu",
+    "tags": "Tag",
+    "collapseEmptyFields": "Ciutkan bidang kosong",
+    "fields": "Bidang",
+    "subtaskOf": "Subtugas dari <parent></parent>",
+    "showActivity": "Tampilkan aktivitas",
+    "hideActivity": "Sembunyikan aktivitas",
+    "resizeActivity": "Ubah ukuran aktivitas"
+  },
   "repositoryIssueOpen": "Issue {provider} · Terbuka",
   "repositoryIssueClosed": "Issue {provider} · Ditutup",
   "system": "Sistem",

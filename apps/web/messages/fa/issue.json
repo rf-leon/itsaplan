@@ -1,4 +1,17 @@
 {
+  "clickup": {
+    "status": "وضعیت",
+    "dates": "تاریخ‌ها",
+    "sprintPoints": "امتیاز اسپرینت",
+    "trackTime": "ثبت زمان",
+    "tags": "برچسب‌ها",
+    "collapseEmptyFields": "جمع کردن فیلدهای خالی",
+    "fields": "فیلدها",
+    "subtaskOf": "زیرتسکِ <parent></parent>",
+    "showActivity": "نمایش فعالیت",
+    "hideActivity": "پنهان کردن فعالیت",
+    "resizeActivity": "تغییر اندازه فعالیت"
+  },
   "repositoryIssueOpen": "تسک {provider} · باز",
   "repositoryIssueClosed": "تسک {provider} · بسته",
   "system": "سیستم",

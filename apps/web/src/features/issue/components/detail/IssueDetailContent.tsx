@@ -36,7 +36,6 @@ import { useTranslations } from 'next-intl';
 import { useRecentIssues } from '@/hooks/useRecentIssues';
 import { IssueTitleExtras } from '@/cloud';
 import ClickupIssueView from '../clickup/ClickupIssueView';
-import { CLICKUP_ISSUE_VIEW } from '../clickup/flag';
 
 // The body of an issue — title, the Properties, description, markdown custom
 // fields, the add bar, the sections that have something in them, and the
@@ -326,9 +325,11 @@ export default function IssueDetailContent({
     </>
   );
 
-  if (CLICKUP_ISSUE_VIEW) {
-    // Fork (rf/clickup-task-view): ClickUp's arrangement of the parts built above, in
-    // every host. The layouts below stay upstream's, so a rebase meets only this block.
+  // Fork (rf/clickup-task-view): ClickUp's arrangement of the parts built above, in
+  // every host. Upstream's layouts below are not used; they stay untouched, and behind
+  // this condition type-checked, so a rebase on a new release meets only this block.
+  const clickupView = true as boolean;
+  if (clickupView) {
     return (
       <ClickupIssueView
         host={layout}

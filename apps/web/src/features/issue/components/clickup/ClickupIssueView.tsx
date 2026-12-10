@@ -1,6 +1,8 @@
 import { type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import type { ProjectDetail } from '@/lib/api/endpoints/projects';
-import type { IssueRelations } from '@/lib/api/endpoints/issues';
+import type { IssueWithWatchers } from '@/lib/api/endpoints/issues';
+import { useHistoryScrollRestoration } from '@/hooks/useHistoryScrollRestoration';
 import { usePersistedOpen } from '@/hooks/usePersistedOpen';
 import { useProjectFeatures } from '@/hooks/useProjectFeatures';
 import { cn } from '@/lib/utils';
@@ -39,7 +41,7 @@ export default function ClickupIssueView({
   // 'page' is the full-page view, 'panel' the side panel, 'split' the inbox pane.
   host: 'panel' | 'page' | 'split';
   project: ProjectDetail;
-  issue: IssueRelations;
+  issue: IssueWithWatchers;
   rowsInput: IssuePropertyRowsInput;
   heading: ReactNode;
   body: ReactNode;
@@ -63,6 +65,13 @@ export default function ClickupIssueView({
   const rows = useIssuePropertyRows({ ...rowsInput, named: true }).flatMap((group) => group.rows);
   const type = rows.find((row) => row.key === 'type');
   const watching = rows.find((row) => row.key === 'watching');
+  // Back on the issue page returns to where the reader was. Beside the column the issue
+  // scrolls in its own pane, so that pane joins the restoration; IssueViewPage's own
+  // scroller has nothing to scroll then.
+  const pathname = usePathname();
+  const restoration = useHistoryScrollRestoration({
+    pathname: beside && host === 'page' ? pathname : null,
+  });
 
   const content = (
     <>
@@ -109,33 +118,37 @@ export default function ClickupIssueView({
     </>
   );
 
-  // The wrapper is what the last-comment bubble of the activity sticks inside.
-  if (!beside) return <div className={cn(host === 'page' && 'max-w-3xl')}>{content}</div>;
-
-  // Out of flow, so the box fills the host's non-scrolling frame (IssueViewPage, and the
-  // side panel from xl) instead of scrolling with it: the issue and the activity each
-  // scroll on their own, and the issue's scrollbar sits beside the column.
+  // One tree for both shapes, so crossing the xl breakpoint changes classes only and the
+  // issue is not mounted afresh (an open dialog or a draft keeps its state).
+  // Stacked, the outer box is what the last-comment bubble of the activity sticks inside.
+  // Beside, it is out of flow and fills the host's non-scrolling frame (IssueViewPage, and
+  // the side panel from xl) instead of scrolling with it: the issue and the activity each
+  // scroll on their own, and the issue's scrollbar sits beside the column. The padding is
+  // inside the scrolling pane, so the page's sticky actions stick at its very top.
   return (
-    <div className="absolute inset-0 flex">
-      <div
-        className={cn(
-          'min-w-0 flex-1 overflow-y-auto',
-          host === 'page' ? 'px-12 py-6' : 'px-8 pt-4 pb-6',
-        )}
-      >
-        <div className="max-w-5xl">{content}</div>
+    <div className={beside ? 'absolute inset-0 flex' : cn(host === 'page' && 'max-w-3xl')}>
+      <div {...restoration} className={beside ? 'min-w-0 flex-1 overflow-y-auto' : 'contents'}>
+        <div
+          className={
+            beside ? cn('max-w-5xl', host === 'page' ? 'px-12 py-6' : 'px-8 pt-4 pb-6') : 'contents'
+          }
+        >
+          {content}
+        </div>
       </div>
-      <IssueActivityColumn
-        issueId={issue.id}
-        projectKey={project.project.ref}
-        sequenceNumber={issue.sequenceNumber}
-        imageByUserId={activity.imageByUserId}
-        view={activity.view}
-        canReadAgentRuns={activity.canReadAgentRuns}
-        commentId={activity.commentId}
-        repositoryIssue={issue.repositoryIssue ?? null}
-        watchers={watching?.node}
-      />
+      {beside && (
+        <IssueActivityColumn
+          issueId={issue.id}
+          projectKey={project.project.ref}
+          sequenceNumber={issue.sequenceNumber}
+          imageByUserId={activity.imageByUserId}
+          view={activity.view}
+          canReadAgentRuns={activity.canReadAgentRuns}
+          commentId={activity.commentId}
+          repositoryIssue={issue.repositoryIssue ?? null}
+          watchers={watching?.node}
+        />
+      )}
     </div>
   );
 }

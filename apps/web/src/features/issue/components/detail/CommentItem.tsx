@@ -104,7 +104,9 @@ export default function CommentItem({
           {item.editedAt && ` · ${t('edited')}`}
         </span>
         {(onReply || canEdit || canDelete || toggle || item.repositoryComment) && (
-          <div className="ms-auto flex shrink-0 items-center gap-0.5 focus-within:opacity-100 has-data-[state=open]:opacity-100 sm:opacity-0 sm:group-hover/comment:opacity-100">
+          // Fork (rf/clickup-task-view): in the narrow activity column the actions float
+          // over the header, as in ClickUp, instead of squeezing the author's name.
+          <div className="ms-auto flex shrink-0 items-center gap-0.5 focus-within:opacity-100 has-data-[state=open]:opacity-100 sm:opacity-0 sm:group-hover/comment:opacity-100 @max-xl/activity:absolute @max-xl/activity:end-0 @max-xl/activity:-top-1 @max-xl/activity:rounded-md @max-xl/activity:border @max-xl/activity:bg-popover @max-xl/activity:shadow-sm">
             {toggle && viewer && (
               <CommentReactionPicker
                 selected={reactedEmojis(reactions, viewer.id)}
