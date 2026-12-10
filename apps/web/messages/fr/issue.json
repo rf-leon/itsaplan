@@ -89,11 +89,15 @@
     "labelsPlaceholder": "Basculer une étiquette…",
     "copyShortLink": "Copier le lien court",
     "copyPrompt": "Copier le prompt",
+    "star": "Ajouter le ticket aux favoris",
+    "unstar": "Retirer le ticket des favoris",
     "restore": "Restaurer le ticket",
     "archive": "Archiver le ticket",
     "delete": "Supprimer le ticket",
     "promptCopied": "Prompt copié dans le presse-papiers",
-    "shortLinkCopied": "Lien court copié"
+    "shortLinkCopied": "Lien court copié",
+    "starred": "Ticket ajouté aux favoris",
+    "unstarred": "Ticket retiré des favoris"
   },
   "dueDatePresets": {
     "tomorrow": "Demain",
@@ -107,6 +111,8 @@
     "copyBranch": "Copier le nom de branche",
     "copied": "Copié !",
     "copyPrompt": "Copier le prompt",
+    "star": "Ajouter le ticket aux favoris",
+    "unstar": "Retirer le ticket des favoris",
     "sharedPublicly": "Partagé publiquement",
     "sharedThroughDocument": "Public via un document",
     "sharePublicly": "Partager publiquement",

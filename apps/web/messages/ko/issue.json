@@ -89,11 +89,15 @@
     "labelsPlaceholder": "라벨 선택…",
     "copyShortLink": "짧은 링크 복사",
     "copyPrompt": "프롬프트 복사",
+    "star": "이슈 즐겨찾기에 추가",
+    "unstar": "이슈 즐겨찾기에서 제거",
     "restore": "이슈 복원",
     "archive": "이슈 보관",
     "delete": "이슈 삭제",
     "promptCopied": "프롬프트가 클립보드에 복사되었습니다.",
-    "shortLinkCopied": "짧은 링크가 복사되었습니다."
+    "shortLinkCopied": "짧은 링크가 복사되었습니다.",
+    "starred": "이슈를 즐겨찾기에 추가했습니다.",
+    "unstarred": "이슈를 즐겨찾기에서 제거했습니다."
   },
   "dueDatePresets": {
     "tomorrow": "내일",
@@ -107,6 +111,8 @@
     "copyBranch": "브랜치 이름 복사",
     "copied": "복사됨",
     "copyPrompt": "프롬프트 복사",
+    "star": "이슈 즐겨찾기에 추가",
+    "unstar": "이슈 즐겨찾기에서 제거",
     "sharedPublicly": "공개 공유 중",
     "sharedThroughDocument": "문서를 통해 공개됨",
     "sharePublicly": "공개 공유",

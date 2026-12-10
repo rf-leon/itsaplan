@@ -89,11 +89,15 @@
     "labelsPlaceholder": "تبديل وسم…",
     "copyShortLink": "نسخ الرابط المختصر",
     "copyPrompt": "نسخ التوجيه",
+    "star": "تمييز المهمة بنجمة",
+    "unstar": "إزالة النجمة من المهمة",
     "restore": "استعادة المهمة",
     "archive": "أرشفة المهمة",
     "delete": "حذف المهمة",
     "promptCopied": "تم نسخ التوجيه إلى الحافظة",
-    "shortLinkCopied": "تم نسخ الرابط المختصر"
+    "shortLinkCopied": "تم نسخ الرابط المختصر",
+    "starred": "تم تمييز المهمة بنجمة",
+    "unstarred": "تمت إزالة النجمة من المهمة"
   },
   "dueDatePresets": {
     "tomorrow": "غدًا",
@@ -107,6 +111,8 @@
     "copyBranch": "نسخ اسم الفرع",
     "copied": "تم النسخ!",
     "copyPrompt": "نسخ التوجيه",
+    "star": "تمييز المهمة بنجمة",
+    "unstar": "إزالة النجمة من المهمة",
     "sharedPublicly": "مُشارَكة علنًا",
     "sharedThroughDocument": "عامة عن طريق مستند",
     "sharePublicly": "مشاركة علنًا",

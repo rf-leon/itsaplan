@@ -89,11 +89,15 @@
     "labelsPlaceholder": "Alternar uma etiqueta…",
     "copyShortLink": "Copiar link curto",
     "copyPrompt": "Copiar prompt",
+    "star": "Marcar issue com estrela",
+    "unstar": "Remover estrela da issue",
     "restore": "Restaurar issue",
     "archive": "Arquivar issue",
     "delete": "Excluir issue",
     "promptCopied": "Prompt copiado para a área de transferência",
-    "shortLinkCopied": "Link curto copiado"
+    "shortLinkCopied": "Link curto copiado",
+    "starred": "Issue marcada com estrela",
+    "unstarred": "Estrela removida da issue"
   },
   "dueDatePresets": {
     "tomorrow": "Amanhã",
@@ -107,6 +111,8 @@
     "copyBranch": "Copiar nome da branch",
     "copied": "Copiado!",
     "copyPrompt": "Copiar prompt",
+    "star": "Marcar issue com estrela",
+    "unstar": "Remover estrela da issue",
     "sharedPublicly": "Compartilhado publicamente",
     "sharedThroughDocument": "Pública por um documento",
     "sharePublicly": "Compartilhar publicamente",

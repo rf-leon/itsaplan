@@ -527,6 +527,13 @@ export const linkIssues = (issueId: number, targetIssueId: number, kind: IssueLi
 export const unlinkIssues = (issueId: number, linkId: number) =>
   request<void>(`/issues/${issueId}/links/${linkId}`, { method: 'DELETE' });
 
+// The signed-in user's starred issues in a project, for the sidebar's Starred group.
+export const listFavoriteIssues = (projectKey: string) =>
+  request<IssueRef[]>(`/projects/${encodeURIComponent(projectKey)}/issues/favorites`);
+
+export const setIssueFavorite = (issueId: number, favorite: boolean) =>
+  request<void>(`/issues/${issueId}/favorite`, { method: favorite ? 'PUT' : 'DELETE' });
+
 // Following an issue. The singular routes act on the signed-in user; the
 // watcher routes let an editor curate other project members. Every route
 // returns the resulting watcher list.

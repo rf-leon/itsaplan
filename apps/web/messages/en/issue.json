@@ -89,11 +89,15 @@
     "labelsPlaceholder": "Toggle a label…",
     "copyShortLink": "Copy short link",
     "copyPrompt": "Copy prompt",
+    "star": "Star issue",
+    "unstar": "Unstar issue",
     "restore": "Restore issue",
     "archive": "Archive issue",
     "delete": "Delete issue",
     "promptCopied": "Prompt copied to clipboard",
-    "shortLinkCopied": "Short link copied"
+    "shortLinkCopied": "Short link copied",
+    "starred": "Issue starred",
+    "unstarred": "Issue unstarred"
   },
   "dueDatePresets": {
     "tomorrow": "Tomorrow",
@@ -107,6 +111,8 @@
     "copyBranch": "Copy branch name",
     "copied": "Copied!",
     "copyPrompt": "Copy Prompt",
+    "star": "Star issue",
+    "unstar": "Unstar issue",
     "sharedPublicly": "Shared publicly",
     "sharedThroughDocument": "Public through a document",
     "sharePublicly": "Share publicly",

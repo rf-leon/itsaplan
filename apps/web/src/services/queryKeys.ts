@@ -83,6 +83,9 @@ export const qk = {
   // issues, not the scaffold.
   boardIssues: (projectKey: string) => ['boardIssues', projectKey] as const,
   anyBoardIssues: ['boardIssues'] as const,
+  // The signed-in user's starred issues in a project. Under the board prefix, so issue
+  // writes and the board's live refresh keep their titles and states current.
+  favoriteIssues: (projectKey: string) => ['boardIssues', projectKey, 'favorites'] as const,
   // A project's archived issues.
   archivedIssues: (projectKey: string) => ['archivedIssues', projectKey] as const,
   // Command-palette issue search: a project, the search term, and whether the other

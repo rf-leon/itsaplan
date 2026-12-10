@@ -86,6 +86,7 @@ import {
   type SubtaskMode,
 } from './subtasks';
 import { isEligibleIssueWatcher, listIssueWatchers, setIssueWatching } from './watchers';
+import { addFavoriteIssue, listFavoriteIssues, removeFavoriteIssue } from './favorites';
 import {
   createWorklog,
   deleteWorklog,
@@ -140,6 +141,7 @@ import {
   IssueResponse,
   UpdatedIssueResponse,
   IssueLinkResponse,
+  IssueRefResponse,
   IssueWatcherResponse,
   issueWatcherParams,
   ChecklistItemResponse,
@@ -707,6 +709,20 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
       permission: ['work_items', 'read'],
       response: { 200: t.Array(IssueResponse), ...accessErrors },
       detail: { summary: 'List archived issues' },
+    },
+  )
+
+  .get(
+    '/projects/:projectKey/issues/favorites',
+    ({ project, user }) => listFavoriteIssues(project.id, requireUser(user).id),
+    {
+      params: projectKeyParams,
+      permission: ['work_items', 'read'],
+      response: { 200: t.Array(IssueRefResponse), ...accessErrors },
+      detail: {
+        summary: 'List starred issues',
+        description: "List the caller's starred issues in a project.",
+      },
     },
   )
 
@@ -1624,6 +1640,40 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
           'Delete a time entry. Your own entry needs work_items edit. Only a project owner can ' +
           "delete another member's entry.",
         ...mcpTool('delete_worklog'),
+      },
+    },
+  )
+
+  .put(
+    '/issues/:issueId/favorite',
+    async ({ params, user }) => {
+      await addFavoriteIssue(params.issueId, requireUser(user).id);
+      return noContent();
+    },
+    {
+      params: issueParams,
+      workItem: 'read',
+      response: { 204: t.Void(), ...commonErrors },
+      detail: {
+        summary: 'Star an issue',
+        description: "Add an issue to the caller's starred issues.",
+      },
+    },
+  )
+
+  .delete(
+    '/issues/:issueId/favorite',
+    async ({ params, user }) => {
+      await removeFavoriteIssue(params.issueId, requireUser(user).id);
+      return noContent();
+    },
+    {
+      params: issueParams,
+      workItem: 'read',
+      response: { 204: t.Void(), ...commonErrors },
+      detail: {
+        summary: 'Unstar an issue',
+        description: "Remove an issue from the caller's starred issues.",
       },
     },
   )

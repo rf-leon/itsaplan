@@ -89,11 +89,15 @@
     "labelsPlaceholder": "Alternar una etiqueta…",
     "copyShortLink": "Copiar el enlace corto",
     "copyPrompt": "Copiar la consigna",
+    "star": "Destacar el ticket",
+    "unstar": "Quitar el ticket de destacados",
     "restore": "Restaurar el ticket",
     "archive": "Archivar el ticket",
     "delete": "Eliminar el ticket",
     "promptCopied": "La consigna se ha copiado al portapapeles",
-    "shortLinkCopied": "El enlace corto se ha copiado"
+    "shortLinkCopied": "El enlace corto se ha copiado",
+    "starred": "Ticket destacado",
+    "unstarred": "Ticket quitado de destacados"
   },
   "dueDatePresets": {
     "tomorrow": "Mañana",
@@ -107,6 +111,8 @@
     "copyBranch": "Copiar el nombre de la rama",
     "copied": "¡Copiado!",
     "copyPrompt": "Copiar la consigna",
+    "star": "Destacar el ticket",
+    "unstar": "Quitar el ticket de destacados",
     "sharedPublicly": "Compartida públicamente",
     "sharedThroughDocument": "Pública a través de un documento",
     "sharePublicly": "Compartir públicamente",

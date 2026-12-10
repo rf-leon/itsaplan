@@ -2119,6 +2119,24 @@ export const issueWatcher = pgTable(
   (t) => [primaryKey({ columns: [t.issueId, t.userId] })],
 );
 
+// The issues a user starred. Stars are personal: they list the issue in the Starred
+// group of the project's sidebar, for that user only.
+export const issueFavorite = pgTable(
+  'issue_favorite',
+  {
+    issueId: integer('issue_id')
+      .notNull()
+      .references(() => issue.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.issueId, t.userId] }),
+    index('issue_favorite_user_idx').on(t.userId),
+  ],
+);
+
 export const issueFieldValue = pgTable(
   'issue_field_value',
   {

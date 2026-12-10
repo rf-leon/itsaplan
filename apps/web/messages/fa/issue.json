@@ -89,11 +89,15 @@
     "labelsPlaceholder": "تغییر یک برچسب…",
     "copyShortLink": "کپی لینک کوتاه",
     "copyPrompt": "کپی پرامپت",
+    "star": "ستاره‌دار کردن تسک",
+    "unstar": "حذف ستاره تسک",
     "restore": "بازگردانی تسک",
     "archive": "بایگانی تسک",
     "delete": "حذف تسک",
     "promptCopied": "پرامپت در کلیپ‌بورد کپی شد",
-    "shortLinkCopied": "لینک کوتاه کپی شد"
+    "shortLinkCopied": "لینک کوتاه کپی شد",
+    "starred": "تسک ستاره‌دار شد",
+    "unstarred": "ستاره تسک حذف شد"
   },
   "dueDatePresets": {
     "tomorrow": "فردا",
@@ -107,6 +111,8 @@
     "copyBranch": "کپی نام شاخه",
     "copied": "کپی شد!",
     "copyPrompt": "کپی پرامپت",
+    "star": "ستاره‌دار کردن تسک",
+    "unstar": "حذف ستاره تسک",
     "sharedPublicly": "به‌صورت عمومی به اشتراک گذاشته شد",
     "sharedThroughDocument": "عمومی از طریق یک سند",
     "sharePublicly": "اشتراک‌گذاری عمومی",

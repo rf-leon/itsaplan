@@ -89,11 +89,15 @@
     "labelsPlaceholder": "Bir etiketi aç/kapat…",
     "copyShortLink": "Kısa bağlantıyı kopyala",
     "copyPrompt": "Prompt'u kopyala",
+    "star": "İşi yıldızla",
+    "unstar": "İşten yıldızı kaldır",
     "restore": "İşi geri yükle",
     "archive": "İşi arşivle",
     "delete": "İşi sil",
     "promptCopied": "Prompt panoya kopyalandı",
-    "shortLinkCopied": "Kısa bağlantı kopyalandı"
+    "shortLinkCopied": "Kısa bağlantı kopyalandı",
+    "starred": "İş yıldızlandı",
+    "unstarred": "İşten yıldız kaldırıldı"
   },
   "dueDatePresets": {
     "tomorrow": "Yarın",
@@ -107,6 +111,8 @@
     "copyBranch": "Dal adını kopyala",
     "copied": "Kopyalandı!",
     "copyPrompt": "Prompt'u kopyala",
+    "star": "İşi yıldızla",
+    "unstar": "İşten yıldızı kaldır",
     "sharedPublicly": "Herkese açık paylaşıldı",
     "sharedThroughDocument": "Bir belge üzerinden herkese açık",
     "sharePublicly": "Herkese açık paylaş",

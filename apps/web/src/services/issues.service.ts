@@ -46,6 +46,8 @@ import {
   bulkArchiveIssues,
   bulkDeleteIssues,
   createIssue,
+  listFavoriteIssues,
+  setIssueFavorite,
 } from '@/lib/api/endpoints/issues';
 import { qk } from '@/services/queryKeys';
 
@@ -388,6 +390,25 @@ export function useRestoreIssue(projectKey: string | null) {
       void qc.invalidateQueries({ queryKey: qk.issue(id) });
       void qc.invalidateQueries({ queryKey: qk.feed(id) });
       invalidateGroupings(qc);
+    },
+  });
+}
+
+export function useFavoriteIssuesQuery(projectKey: string | null, enabled = true) {
+  return useQuery({
+    queryKey: qk.favoriteIssues(projectKey ?? ''),
+    queryFn: () => listFavoriteIssues(projectKey!),
+    enabled: projectKey != null && enabled,
+  });
+}
+
+export function useSetIssueFavorite(projectKey: string | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, favorite }: { id: number; favorite: boolean }) =>
+      setIssueFavorite(id, favorite),
+    onSuccess: () => {
+      if (projectKey) void qc.invalidateQueries({ queryKey: qk.favoriteIssues(projectKey) });
     },
   });
 }

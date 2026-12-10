@@ -89,11 +89,15 @@
     "labelsPlaceholder": "切换标签…",
     "copyShortLink": "复制短链接",
     "copyPrompt": "复制提示词",
+    "star": "为工作项加星标",
+    "unstar": "取消工作项星标",
     "restore": "恢复工作项",
     "archive": "归档工作项",
     "delete": "删除工作项",
     "promptCopied": "提示词已复制到剪贴板",
-    "shortLinkCopied": "短链接已复制"
+    "shortLinkCopied": "短链接已复制",
+    "starred": "已为工作项加星标",
+    "unstarred": "已取消工作项星标"
   },
   "dueDatePresets": {
     "tomorrow": "明天",
@@ -107,6 +111,8 @@
     "copyBranch": "复制分支名称",
     "copied": "已复制！",
     "copyPrompt": "复制提示词",
+    "star": "为工作项加星标",
+    "unstar": "取消工作项星标",
     "sharedPublicly": "已公开共享",
     "sharedThroughDocument": "通过文档公开",
     "sharePublicly": "公开共享",

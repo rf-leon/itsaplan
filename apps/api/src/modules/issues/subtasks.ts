@@ -57,7 +57,7 @@ function toRef(row: Awaited<ReturnType<typeof refRowsWhere>>[number]): IssueRef 
   };
 }
 
-async function refsWhere(condition: SQL): Promise<IssueRef[]> {
+export async function refsWhere(condition: SQL): Promise<IssueRef[]> {
   return (await refRowsWhere(condition)).map(toRef);
 }
 

@@ -10,6 +10,7 @@ import {
   PanelRight,
   Share2,
   SquareArrowOutUpRight,
+  Star,
   Tag,
   Trash2,
   User,
@@ -22,7 +23,13 @@ import { matchedActions } from '@/utils/actions';
 import { actionIcon } from '@/utils/actionIcons';
 import { calendarSystem, toDateStr } from '@/utils/dates';
 import { useQuickActionsQuery } from '@/services/actions.service';
-import { useIssueQuery, useRestoreIssue, useUpdateIssue } from '@/services/issues.service';
+import {
+  useFavoriteIssuesQuery,
+  useIssueQuery,
+  useRestoreIssue,
+  useSetIssueFavorite,
+  useUpdateIssue,
+} from '@/services/issues.service';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSession } from '@/lib/auth-client';
 import { useShell } from '@/context/shellContext';
@@ -66,6 +73,8 @@ export function useIssueCommands(
   const updateIssue = useUpdateIssue(projectKey);
   const { archive, dialog: archiveDialog } = useArchiveAction(project, onDeleted);
   const restoreIssue = useRestoreIssue(projectKey);
+  const favorites = useFavoriteIssuesQuery(projectKey).data;
+  const setFavorite = useSetIssueFavorite(projectKey);
   const actionsQuery = useQuickActionsQuery(projectKey);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [confirmingAction, setConfirmingAction] = useState<ActionDef | null>(null);
@@ -306,6 +315,21 @@ export function useIssueCommands(
         run: () => setConfirmingAction(a),
       });
     }
+  }
+
+  if (favorites) {
+    const favorite = favorites.some((i) => i.id === issue.id);
+    items.push({
+      id: 'issue.favorite',
+      label: favorite ? t('unstar') : t('star'),
+      icon: <Star />,
+      keywords: 'favorite sidebar',
+      run: () =>
+        setFavorite.mutate(
+          { id: issue.id, favorite: !favorite },
+          { onSuccess: () => toast.success(favorite ? t('unstarred') : t('starred')) },
+        ),
+    });
   }
 
   items.push(

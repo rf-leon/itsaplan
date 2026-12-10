@@ -89,11 +89,15 @@
     "labelsPlaceholder": "Pilih label…",
     "copyShortLink": "Salin tautan singkat",
     "copyPrompt": "Salin prompt",
+    "star": "Bintangi issue",
+    "unstar": "Hapus bintang dari issue",
     "restore": "Pulihkan issue",
     "archive": "Arsipkan issue",
     "delete": "Hapus issue",
     "promptCopied": "Prompt disalin ke papan klip",
-    "shortLinkCopied": "Tautan singkat disalin"
+    "shortLinkCopied": "Tautan singkat disalin",
+    "starred": "Issue dibintangi",
+    "unstarred": "Bintang dihapus dari issue"
   },
   "dueDatePresets": {
     "tomorrow": "Besok",
@@ -107,6 +111,8 @@
     "copyBranch": "Salin nama branch",
     "copied": "Disalin!",
     "copyPrompt": "Salin prompt",
+    "star": "Bintangi issue",
+    "unstar": "Hapus bintang dari issue",
     "sharedPublicly": "Dibagikan secara publik",
     "sharedThroughDocument": "Publik melalui dokumen",
     "sharePublicly": "Bagikan secara publik",
